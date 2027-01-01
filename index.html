@@ -173,17 +173,32 @@
       <Route fromNode="move2" fromField="value_changed" toNode="clock2" toField="translation"></Route>
     </scene>
   </x3d>
+
+  <!-- Overlay UI -->
+  <div id="loader-ui">
+    <p id="loading-sign">Loading…</p>
+    <button id="arrived-btn" type="button">Arrived at destination</button>
+  </div>
+
   <p id="instruct_x3d">Click and drag to rotate. Press 'R' to reset view.</p>
 </div>
 
 <script>
 $(window).on('load', function() {
-  // Re-enable scrolling once the preloader starts fading out
-  $('#preloader').delay(4500).fadeOut('slow', function() {
+  // Swap the "Loading..." sign for the "Arrived at destination" button
+  $('#loading-sign').fadeOut(400, function() {
+    $('#arrived-btn').fadeIn(400);
+  });
+});
+
+// Dismiss the Time Machine screen when the user clicks the button
+$('#arrived-btn').on('click', function() {
+  $('#preloader').fadeOut('slow', function() {
     $('body').css({'overflow': 'visible'});
   });
 });
 </script>
+
 
 <div id="corkboard" class="child corkboard columns is-multiline"><div class="item column is-one-third">
         <div class="flip-card">
