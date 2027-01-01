@@ -274,9 +274,18 @@ body {
   background: url("corkboard_main.png") repeat-y center top;
   background-size: 100% auto;
   background-color: #c29b70;
-  margin: 0 auto;
-  padding-bottom: 0;
-  overflow: hidden; /* Stops child margins (like p margin-bottom) from creating a gap below */
+  margin: 0 auto !important; /* Overrides Bulma's .columns bottom margin */
+  padding: 0;
+  overflow: hidden;
+}
+
+.corkboard-bottom {
+  background: url("corkboard_bottom.png") no-repeat center top;
+  background-size: 100% auto;
+  background-color: #c29b70;
+  margin: -1px auto 0 auto;
+  padding: 0;
+  max-height: 15vw;
 }
 
 .corkboard-top {
@@ -286,14 +295,7 @@ body {
   max-height: 15vw;
 }
 
-.corkboard-bottom {
-  background: url("corkboard_bottom.png") no-repeat center top;
-  background-size: 100% auto;
-  background-color: #c29b70;
-  margin: -1px auto 0 auto; /* Pulls it up 1px to close any subpixel hairline gap */
-  padding-top: 0;
-  max-height: 15vw;
-}
+
 
 .social-media {
     -webkit-transform: scale(0.5);
