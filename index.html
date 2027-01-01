@@ -184,10 +184,18 @@
 </div>
 
 <script>
+const MIN_LOAD_TIME = 3000; // Minimum 3 seconds in milliseconds
+const loadStartTime = Date.now();
+
 function showArrivedButton() {
-  $('#loading-sign').fadeOut(400, function() {
-    $('#arrived-btn').fadeIn(400);
-  });
+  const elapsed = Date.now() - loadStartTime;
+  const remaining = Math.max(0, MIN_LOAD_TIME - elapsed);
+
+  setTimeout(function() {
+    $('#loading-sign').fadeOut(400, function() {
+      $('#arrived-btn').fadeIn(400);
+    });
+  }, remaining);
 }
 
 if (document.readyState === 'complete') {
