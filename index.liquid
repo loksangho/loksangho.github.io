@@ -33,10 +33,15 @@ renderData:
   </x3d>
 
   <!-- Overlay UI -->
-  <div id="loader-ui">
-    <p id="loading-sign">Loading…</p>
-    <button id="arrived-btn" type="button">Arrived at destination</button>
-  </div>
+  <div id="loader-ui" style="position: fixed; bottom: 65px; left: 0; width: 100%; text-align: center; z-index: 99999; pointer-events: none;">
+	  <p id="loading-sign" style="display: inline-block; margin: 0; padding: 10px 24px; font-size: 1.25rem; font-weight: 600; color: #ffffff; background-color: rgba(0, 0, 0, 0.75); border-radius: 999px;">
+	    Loading…
+	  </p>
+	  <button id="arrived-btn" type="button" style="display: none; pointer-events: auto; padding: 12px 28px; font-size: 1.1rem; font-weight: 600; color: #ffffff; background-color: #485fc7; border: none; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);">
+	    Arrived at destination
+	  </button>
+	</div>
+
 
   <p id="instruct_x3d">Click and drag to rotate. Press 'R' to reset view.</p>
 </div>
