@@ -270,30 +270,35 @@ body {
   }
 }
 
+.corkboard-top {
+  background: url("corkboard_top.png") no-repeat center bottom;
+  background-size: 100% auto;
+  width: 100%;
+  height: 12vw; /* Adjust slightly if needed to match your image height */
+  margin: 0 auto;
+  display: block;
+}
+
 .corkboard {
   background: url("corkboard_main.png") repeat-y center top;
   background-size: 100% auto;
   background-color: #c29b70;
-  margin: 0 auto !important; /* Overrides Bulma's .columns bottom margin */
-  padding: 0;
+  margin: 0 auto !important; /* Overrides Bulma's .columns margin-bottom */
+  padding: 20px 2% 20px 2%;
   overflow: hidden;
+  display: flex;
 }
 
 .corkboard-bottom {
   background: url("corkboard_bottom.png") no-repeat center top;
   background-size: 100% auto;
   background-color: #c29b70;
-  margin: -1px auto 0 auto;
-  padding: 0;
-  max-height: 15vw;
+  width: 100%;
+  height: 12vw; /* Matches the bottom frame height without <br> tags */
+  margin: -1px auto 0 auto; /* Closes any 1px subpixel hairline gap */
+  display: block;
 }
 
-.corkboard-top {
-  background: url("corkboard_top.png") no-repeat center bottom;
-  background-size: 100% auto;
-  margin: 0 auto;
-  max-height: 15vw;
-}
 
 
 
