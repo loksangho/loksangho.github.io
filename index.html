@@ -258,14 +258,16 @@ window.addEventListener('keydown', function(e) {
 	
 	if (tunnelGroup) {
 	  for (let i = 0; i < NUM_RINGS; i++) {
+	    const startX = i * RING_SPACING - 20;
+	
 	    const transform = document.createElement('transform');
-	    transform.setAttribute('rotation', '0 0 1 1.5708'); // Orient ring along X-axis
+	    transform.setAttribute('translation', startX + ' 0 0');
+	    transform.setAttribute('rotation', '0 0 1 1.5708');
 	
 	    const shape = document.createElement('shape');
 	    const appearance = document.createElement('appearance');
 	    const material = document.createElement('material');
 	
-	    // Alternating glowing cyan and purple/blue sci-fi colors
 	    if (i % 2 === 0) {
 	      material.setAttribute('emissiveColor', '0.1 0.7 1.0');
 	      material.setAttribute('diffuseColor', '0.1 0.7 1.0');
@@ -275,12 +277,12 @@ window.addEventListener('keydown', function(e) {
 	    }
 	    material.setAttribute('transparency', '0.35');
 	
-	    // Open-ended thin cylinder segment acts as a glowing ring
 	    const cylinder = document.createElement('cylinder');
 	    cylinder.setAttribute('radius', '12');
-	    cylinder.setAttribute('height', '0.35');
+	    cylinder.setAttribute('height', '0.5');
 	    cylinder.setAttribute('top', 'false');
 	    cylinder.setAttribute('bottom', 'false');
+	    cylinder.setAttribute('solid', 'false'); // <-- Makes the inside of the ring visible!
 	
 	    appearance.appendChild(material);
 	    shape.appendChild(appearance);
@@ -290,10 +292,11 @@ window.addEventListener('keydown', function(e) {
 	
 	    rings.push({
 	      el: transform,
-	      x: i * RING_SPACING - 20 // Spread rings in front of and behind the camera
+	      x: startX
 	    });
 	  }
 	}
+
 
   // 1. Disable browser right-click menu on the 3D scene
   document.addEventListener('contextmenu', function(e) {
