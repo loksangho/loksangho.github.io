@@ -292,12 +292,12 @@ body {
 .corkboard-bottom {
   background: url("corkboard_bottom.png") no-repeat center top;
   background-size: 100% auto;
-  background-color: #c29b70;
   width: 100%;
-  height: 12vw; /* Matches the bottom frame height without <br> tags */
-  margin: -1px auto 0 auto; /* Closes any 1px subpixel hairline gap */
+  aspect-ratio: 10 / 1; /* Automatically scales height to match the image width */
+  margin: -1px auto 0 auto;
   display: block;
 }
+
 
 
 
