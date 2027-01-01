@@ -235,6 +235,20 @@ window.addEventListener('keydown', function(e) {
 
   e.stopImmediatePropagation();
 }, true);
+
+// Immediately lock scrolling while the Time Machine is open
+document.documentElement.classList.add('preloader-active');
+document.body.classList.add('preloader-active');
+
+// Unlock scrolling when the user clicks "Arrived at destination"
+$('#arrived-btn').on('click', function() {
+  $('#preloader').fadeOut('slow', function() {
+    document.documentElement.classList.remove('preloader-active');
+    document.body.classList.remove('preloader-active');
+    $('body').css({'overflow': 'visible'});
+  });
+});
+
  // "true" catches the event in the capture phase before X3DOM sees it
 </script>
 <script>
