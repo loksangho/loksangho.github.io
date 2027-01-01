@@ -6,7 +6,7 @@ renderData:
     title: "My Corkboard of Curiosities"
 
 ---
-<!--
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <div id="preloader">
   <div id="status">&nbsp;</div>
@@ -40,7 +40,7 @@ $(window).on('load', function() { // makes sure the whole site is loaded
         <Route fromNode="move2" fromField ="value_changed" toNode="clock2" toField="translation"></Route>
     </scene> 
 </x3d>  
-</div>-->
+</div>
 
 <div id="corkboard" class="child corkboard columns is-multiline">
     {%- for portfolio-item in contentful-photos -%}
