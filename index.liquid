@@ -10,7 +10,7 @@ renderData:
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 
 <div id="preloader">
-  <x3d class="time_machine_loader">
+  <x3d id="time_machine_x3d" class="time_machine_loader" disableKeys="true">
   <scene>
     <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
     <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
@@ -58,6 +58,15 @@ $('#arrived-btn').on('click', function() {
     $('body').css({'overflow': 'visible'});
   });
 });
+
+// Block X3DOM keyboard shortcuts (a, d, r, u, etc.)
+window.addEventListener('keydown', function(e) {
+  const preloader = document.getElementById('preloader');
+  // Only block keys while the Time Machine preloader is visible
+  if (preloader && preloader.style.display !== 'none') {
+    e.stopImmediatePropagation();
+  }
+}, true); // "true" catches the event in the capture phase before X3DOM sees it
 </script>
 <script>
 (function() {
