@@ -387,7 +387,7 @@ window.addEventListener('keydown', function(e) {
     if (isHolding) {
       velocity = Math.min(MAX_VELOCITY, velocity + ACCELERATION * dt);
     } else {
-      velocity = Math.max(0, velocity - DECELERATION * dt);
+      velocity = Math.max(15, velocity - DECELERATION * dt);
     }
 
     if (velocity > 0) {
