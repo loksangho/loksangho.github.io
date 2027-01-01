@@ -273,8 +273,10 @@ body {
 .corkboard {
   background: url("corkboard_main.png") repeat-y center top;
   background-size: 100% auto;
-  background-color: #c29b70; /* Fallback cork color so no 1px gap shows */
+  background-color: #c29b70;
   margin: 0 auto;
+  padding-bottom: 0;
+  overflow: hidden; /* Stops child margins (like p margin-bottom) from creating a gap below */
 }
 
 .corkboard-top {
@@ -287,8 +289,9 @@ body {
 .corkboard-bottom {
   background: url("corkboard_bottom.png") no-repeat center top;
   background-size: 100% auto;
-  margin: 0 auto;
-  margin-top: -1px; /* Prevents a subpixel white seam */
+  background-color: #c29b70;
+  margin: -1px auto 0 auto; /* Pulls it up 1px to close any subpixel hairline gap */
+  padding-top: 0;
   max-height: 15vw;
 }
 
