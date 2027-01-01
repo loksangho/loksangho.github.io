@@ -279,15 +279,30 @@ body {
   display: block;
 }
 
+/* Remove corkboard-top and corkboard-bottom images entirely! */
+
 .corkboard {
-  background: url("corkboard_main.png") repeat-y center top;
-  background-size: 100% auto;
+  /* Use only the cork texture (no wood edges) or crop the wood out of corkboard_main.png */
   background-color: #c29b70;
-  margin: 0 auto !important; /* Overrides Bulma's .columns margin-bottom */
-  padding: 20px 2% 20px 2%;
+  background-image: url("cork_texture_only.png"); /* Or your existing corkboard_main.png with background-size: 400px */
+  background-repeat: repeat;
+  
+  /* Seamless wooden frame on all 4 sides */
+  border: 22px solid #e6d2a8;
+  border-radius: 2px;
+  
+  /* Realistic depth: inner shadow from the frame onto the cork + outer shadow */
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.45),
+    inset 0 0 2px rgba(0, 0, 0, 0.6),
+    0 6px 18px rgba(0, 0, 0, 0.25);
+
+  margin: 0 auto !important;
+  padding: 30px 2% !important;
   overflow: hidden;
   display: flex;
 }
+
 
 .corkboard-bottom {
   background: url("corkboard_bottom.png") no-repeat center top;
