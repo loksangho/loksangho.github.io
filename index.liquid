@@ -14,7 +14,11 @@ renderData:
   <scene>
     <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
     <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
-    <Background skyColor="0.8 0.8 0.8"></Background>
+    <Background skyColor="0.02 0.02 0.08" groundColor="0.01 0.01 0.04"></Background>
+
+	<!-- Time tunnel rings will be generated here by JS -->
+	<group id="time-tunnel"></group>
+
     <inline url="assets/time_machine.x3d"></inline>
     <transform id="clock1" translation="0 0 0">
       <inline url="assets/Flying_Clocks.x3d"></inline>
@@ -101,6 +105,53 @@ window.addEventListener('keydown', function(e) {
   let velocity = 0;
   let progress = 0;
   let lastTime = performance.now();
+
+
+  // --- Time Tunnel Setup ---
+	const tunnelGroup = document.getElementById('time-tunnel');
+	const NUM_RINGS = 16;          // Number of rings visible in the tunnel
+	const RING_SPACING = 8;        // Distance between each ring
+	const TUNNEL_LENGTH = NUM_RINGS * RING_SPACING;
+	const rings = [];
+	
+	if (tunnelGroup) {
+	  for (let i = 0; i < NUM_RINGS; i++) {
+	    const transform = document.createElement('transform');
+	    transform.setAttribute('rotation', '0 0 1 1.5708'); // Orient ring along X-axis
+	
+	    const shape = document.createElement('shape');
+	    const appearance = document.createElement('appearance');
+	    const material = document.createElement('material');
+	
+	    // Alternating glowing cyan and purple/blue sci-fi colors
+	    if (i % 2 === 0) {
+	      material.setAttribute('emissiveColor', '0.1 0.7 1.0');
+	      material.setAttribute('diffuseColor', '0.1 0.7 1.0');
+	    } else {
+	      material.setAttribute('emissiveColor', '0.6 0.2 1.0');
+	      material.setAttribute('diffuseColor', '0.6 0.2 1.0');
+	    }
+	    material.setAttribute('transparency', '0.35');
+	
+	    // Open-ended thin cylinder segment acts as a glowing ring
+	    const cylinder = document.createElement('cylinder');
+	    cylinder.setAttribute('radius', '12');
+	    cylinder.setAttribute('height', '0.35');
+	    cylinder.setAttribute('top', 'false');
+	    cylinder.setAttribute('bottom', 'false');
+	
+	    appearance.appendChild(material);
+	    shape.appendChild(appearance);
+	    shape.appendChild(cylinder);
+	    transform.appendChild(shape);
+	    tunnelGroup.appendChild(transform);
+	
+	    rings.push({
+	      el: transform,
+	      x: i * RING_SPACING - 20 // Spread rings in front of and behind the camera
+	    });
+	  }
+	}
 
   // 1. Disable browser right-click menu on the 3D scene
   document.addEventListener('contextmenu', function(e) {
@@ -195,10 +246,21 @@ window.addEventListener('keydown', function(e) {
     }
 
     if (velocity > 0) {
-      progress = (progress + velocity * dt) % 100;
-      if (clock1) clock1.setAttribute('translation', (-progress) + ' 0 0');
-      if (clock2) clock2.setAttribute('translation', (100 - progress) + ' 0 0');
-    }
+	  progress = (progress + velocity * dt) % 100;
+	  if (clock1) clock1.setAttribute('translation', (-progress) + ' 0 0');
+	  if (clock2) clock2.setAttribute('translation', (100 - progress) + ' 0 0');
+	
+	  // Move the time tunnel rings past the camera
+	  for (let i = 0; i < rings.length; i++) {
+	    rings[i].x -= velocity * dt;
+	    // Wrap ring back to the far end once it passes behind the camera
+	    if (rings[i].x < -25) {
+	      rings[i].x += TUNNEL_LENGTH;
+	    }
+	    rings[i].el.setAttribute('translation', rings[i].x + ' 0 0');
+	  }
+	}
+
 
     requestAnimationFrame(animate);
   }
