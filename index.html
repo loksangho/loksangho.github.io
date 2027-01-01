@@ -150,41 +150,40 @@
                     
                     
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-<div id="preloader">
-  <div id="status">&nbsp;</div>
-</div>
-<script>
-$(window).on('load', function() { // makes sure the whole site is loaded 
-  $('#status').delay(4000).fadeOut(); // will first fade out the loading animation 
-  $('#preloader').delay(4500).fadeOut('slow'); // will fade out the white DIV that covers the website. 
-  $('body').delay(4500).css({'overflow':'visible'});
-})
-</script>
-<div>
-<p id="instruct_x3d">Click and drag to rotate. Press 'R' to reset view.</p>
-<x3d class="time_machine"> 
-    <scene>
-        <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
-        <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
-        <Background transparency='0.5'></Background>
-        <inline url="assets/time_machine.x3d"></inline> 
-        <transform DEF="clock1">
-            <inline url="assets/Flying_Clocks.x3d"></inline> 
-        </transform>
-        <transform DEF="clock2">
-            <inline url="assets/Flying_Clocks.x3d"></inline> 
-        </transform>
-        <timeSensor DEF="time" cycleInterval="1" loop="true"></timeSensor>
-        <PositionInterpolator DEF="move1" key="0 1" keyValue="0 0 0   -100 0 0"></PositionInterpolator>
-        <Route fromNode="time" fromField="fraction_changed" toNode="move1" toField="set_fraction"></Route>
-        <Route fromNode="move1" fromField="value_changed" toNode="clock1" toField="translation"></Route>
-        <PositionInterpolator DEF="move2" key="0 1" keyValue="100 0 0   0 0 0"></PositionInterpolator>
-        <Route fromNode="time" fromField="fraction_changed" toNode="move2" toField="set_fraction"></Route>
-        <Route fromNode="move2" fromField="value_changed" toNode="clock2" toField="translation"></Route>
-    </scene> 
-</x3d>
 
+<div id="preloader">
+  <x3d class="time_machine_loader">
+    <scene>
+      <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
+      <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
+      <Background skyColor="0.8 0.8 0.8"></Background>
+      <inline url="assets/time_machine.x3d"></inline>
+      <transform DEF="clock1">
+        <inline url="assets/Flying_Clocks.x3d"></inline>
+      </transform>
+      <transform DEF="clock2">
+        <inline url="assets/Flying_Clocks.x3d"></inline>
+      </transform>
+      <timeSensor DEF="time" cycleInterval="1" loop="true"></timeSensor>
+      <PositionInterpolator DEF="move1" key="0 1" keyValue="0 0 0   -100 0 0"></PositionInterpolator>
+      <Route fromNode="time" fromField="fraction_changed" toNode="move1" toField="set_fraction"></Route>
+      <Route fromNode="move1" fromField="value_changed" toNode="clock1" toField="translation"></Route>
+      <PositionInterpolator DEF="move2" key="0 1" keyValue="100 0 0   0 0 0"></PositionInterpolator>
+      <Route fromNode="time" fromField="fraction_changed" toNode="move2" toField="set_fraction"></Route>
+      <Route fromNode="move2" fromField="value_changed" toNode="clock2" toField="translation"></Route>
+    </scene>
+  </x3d>
+  <p id="instruct_x3d">Click and drag to rotate. Press 'R' to reset view.</p>
 </div>
+
+<script>
+$(window).on('load', function() {
+  // Re-enable scrolling once the preloader starts fading out
+  $('#preloader').delay(4500).fadeOut('slow', function() {
+    $('body').css({'overflow': 'visible'});
+  });
+});
+</script>
 
 <div id="corkboard" class="child corkboard columns is-multiline"><div class="item column is-one-third">
         <div class="flip-card">
