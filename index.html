@@ -189,20 +189,25 @@
 </div>
 
 <script>
-$(window).on('load', function() {
-  // Swap the "Loading..." sign for the "Arrived at destination" button
+function showArrivedButton() {
   $('#loading-sign').fadeOut(400, function() {
     $('#arrived-btn').fadeIn(400);
   });
-});
+}
 
-// Dismiss the Time Machine screen when the user clicks the button
+if (document.readyState === 'complete') {
+  showArrivedButton();
+} else {
+  $(window).on('load', showArrivedButton);
+}
+
 $('#arrived-btn').on('click', function() {
   $('#preloader').fadeOut('slow', function() {
     $('body').css({'overflow': 'visible'});
   });
 });
 </script>
+
 
 
 <div id="corkboard" class="child corkboard columns is-multiline"><div class="item column is-one-third">
