@@ -223,6 +223,47 @@ body {
   margin: 0;
 }
 
+#loader-ui {
+  position: fixed;
+  bottom: 65px; /* Sits cleanly above the rotation instructions */
+  left: 0;
+  width: 100%;
+  text-align: center;
+  z-index: 10001;
+  pointer-events: none; /* Lets users keep dragging the 3D scene around the button */
+}
+
+#loading-sign {
+  display: inline-block;
+  margin: 0;
+  padding: 10px 24px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.6);
+  border-radius: 999px;
+}
+
+#arrived-btn {
+  display: none; /* Hidden until $(window).on('load') fires */
+  pointer-events: auto; /* Re-enables clicking on the button itself */
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #485fc7; /* Matches your site's Bulma blue */
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#arrived-btn:hover {
+  background-color: #3a51bb;
+  transform: scale(1.05);
+}
+
 .polaroid_pin {
   position:absolute;
   top: 5%;
