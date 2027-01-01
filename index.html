@@ -199,6 +199,11 @@
 </div>
 
 <script>
+if (window.matchMedia('(max-width: 768px)').matches) {
+  const instruct = document.getElementById('instruct_x3d');
+  if (instruct) instruct.textContent = 'Drag to look around. Use buttons to accelerate or reset.';
+}
+
 const MIN_LOAD_TIME = 3000; // Minimum 3 seconds in milliseconds
 const loadStartTime = Date.now();
 
@@ -394,15 +399,37 @@ $('#arrived-btn').on('click', function() {
     if (e.button === 0) isHolding = false;
   });
 
-  // Touch support for mobile (hold to accelerate)
-  if (x3dEl) {
-    x3dEl.addEventListener('touchstart', function(e) {
-      if (e.target.id === 'arrived-btn') return;
-      isHolding = true;
-    }, { passive: true });
-    window.addEventListener('touchend', function() { isHolding = false; });
-    window.addEventListener('touchcancel', function() { isHolding = false; });
-  }
+  // Replace the old x3dEl touchstart/touchend block with this:
+const mobileAccelBtn = document.getElementById('mobile-accel-btn');
+const mobileResetBtn = document.getElementById('mobile-reset-btn');
+
+if (mobileAccelBtn) {
+  const startMobileAccel = function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    isHolding = true;
+  };
+  const stopMobileAccel = function() {
+    isHolding = false;
+  };
+
+  mobileAccelBtn.addEventListener('touchstart', startMobileAccel, { passive: false });
+  mobileAccelBtn.addEventListener('touchend', stopMobileAccel);
+  mobileAccelBtn.addEventListener('touchcancel', stopMobileAccel);
+
+  // Fallback in case someone clicks it with a mouse on a narrow window
+  mobileAccelBtn.addEventListener('mousedown', startMobileAccel);
+  window.addEventListener('mouseup', stopMobileAccel);
+}
+
+if (mobileResetBtn) {
+  mobileResetBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    if (x3dEl && x3dEl.runtime && typeof x3dEl.runtime.resetView === 'function') {
+      x3dEl.runtime.resetView();
+    }
+  });
+}
 
   // 3. Animation loop
   function animate(now) {
