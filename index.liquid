@@ -41,9 +41,8 @@ $(window).on('load', function() { // makes sure the whole site is loaded
     </scene> 
 </x3d>  
 </div>-->
-<img src="css/corkboard_top.png" class="corkboard-edge" alt="">
 
-<div id="corkboard" class="child corkboard columns is-multiline" style="margin: 0 auto;">
+<div id="corkboard" class="child corkboard columns is-multiline">
     {%- for portfolio-item in contentful-photos -%}
     <div class="item column is-one-third">
         <div class="flip-card">
@@ -69,7 +68,6 @@ $(window).on('load', function() { // makes sure the whole site is loaded
     {%- endfor -%}
 </div>
 
-<img src="css/corkboard_bottom.png" class="corkboard-edge corkboard-bottom-edge" alt="">
 
 <br>
 <br>
