@@ -81,52 +81,113 @@ window.addEventListener('keydown', function(e) {
 (function() {
   const clock1 = document.getElementById('clock1');
   const clock2 = document.getElementById('clock2');
-  const sceneArea = document.getElementById('preloader');
+  const x3dEl = document.getElementById('time_machine_x3d') || document.querySelector('x3d');
 
-  // Tune these values to adjust the feel
+  // --- Acceleration / Deceleration Settings ---
   const MAX_VELOCITY = 220;    // Maximum speed (units per second)
   const ACCELERATION = 180;    // How fast it speeds up when held
   const DECELERATION = 110;    // How fast it slows down when released
 
   let isHolding = false;
-  let velocity = 0;            // Current speed
-  let progress = 0;            // Loops from 0 to 100
+  let isRightDragging = false;
+  let velocity = 0;
+  let progress = 0;
   let lastTime = performance.now();
 
-  function startHold(e) {
-	  if (e.target.id === 'arrived-btn') return;
-	  if (e.type === 'mousedown' && e.button !== 0) return; // Left-click only
-	  isHolding = true;
-	}
+  // 1. Disable browser right-click menu on the 3D scene
+  document.addEventListener('contextmenu', function(e) {
+    if (x3dEl && x3dEl.contains(e.target)) {
+      e.preventDefault();
+    }
+  });
 
+  // 2. Unified mouse handler (runs before X3DOM)
+  function handleMouse(e) {
+    if (!x3dEl || !x3dEl.contains(e.target)) return;
+    if (e.isRemapped) return; // Ignore our own synthetic events
+    if (e.target.id === 'arrived-btn') return;
 
-  function endHold() {
-    isHolding = false;
+    // LEFT CLICK: Accelerate only (block X3DOM from rotating)
+    if (e.type === 'mousedown' && e.button === 0) {
+      e.stopImmediatePropagation();
+      isHolding = true;
+      return;
+    }
+
+    if (e.type === 'mouseup' && e.button === 0) {
+      isHolding = false;
+      return;
+    }
+
+    // RIGHT CLICK: Look around only (fake left-click for X3DOM, don't accelerate)
+    if (e.type === 'mousedown' && e.button === 2) {
+      e.stopImmediatePropagation();
+      isRightDragging = true;
+      dispatchFakeMouse(e, 'mousedown', 0, 1);
+      return;
+    }
+
+    if (e.type === 'mousemove' && isRightDragging) {
+      e.stopImmediatePropagation();
+      dispatchFakeMouse(e, 'mousemove', 0, 1);
+      return;
+    }
+
+    if (e.type === 'mouseup' && e.button === 2 && isRightDragging) {
+      e.stopImmediatePropagation();
+      isRightDragging = false;
+      dispatchFakeMouse(e, 'mouseup', 0, 0);
+      return;
+    }
   }
 
-  // Mouse & touch controls
-  sceneArea.addEventListener('mousedown', startHold);
-  window.addEventListener('mouseup', endHold);
-  sceneArea.addEventListener('touchstart', startHold, { passive: true });
-  window.addEventListener('touchend', endHold);
-  window.addEventListener('touchcancel', endHold);
+  function dispatchFakeMouse(originalEvent, type, button, buttons) {
+    const fakeEvent = new MouseEvent(type, {
+      bubbles: true,
+      cancelable: true,
+      clientX: originalEvent.clientX,
+      clientY: originalEvent.clientY,
+      screenX: originalEvent.screenX,
+      screenY: originalEvent.screenY,
+      button: button,
+      buttons: buttons
+    });
+    fakeEvent.isRemapped = true;
+    originalEvent.target.dispatchEvent(fakeEvent);
+  }
 
+  window.addEventListener('mousedown', handleMouse, true);
+  window.addEventListener('mousemove', handleMouse, true);
+  window.addEventListener('mouseup', handleMouse, true);
+
+  // Also stop accelerating if mouse is released outside the window
+  window.addEventListener('mouseup', function(e) {
+    if (e.button === 0) isHolding = false;
+  });
+
+  // Touch support for mobile (hold to accelerate)
+  if (x3dEl) {
+    x3dEl.addEventListener('touchstart', function(e) {
+      if (e.target.id === 'arrived-btn') return;
+      isHolding = true;
+    }, { passive: true });
+    window.addEventListener('touchend', function() { isHolding = false; });
+    window.addEventListener('touchcancel', function() { isHolding = false; });
+  }
+
+  // 3. Animation loop
   function animate(now) {
-    const dt = (now - lastTime) / 1000; // Seconds since last frame
+    const dt = (now - lastTime) / 1000;
     lastTime = now;
 
-    // Accelerate when held, decelerate when released
     if (isHolding) {
       velocity = Math.min(MAX_VELOCITY, velocity + ACCELERATION * dt);
     } else {
       velocity = Math.max(0, velocity - DECELERATION * dt);
     }
 
-    // Move the clocks if we have velocity
     if (velocity > 0) {
       progress = (progress + velocity * dt) % 100;
-
-      // Matches your original keyframes: clock1 (0 -> -100), clock2 (100 -> 0)
       if (clock1) clock1.setAttribute('translation', (-progress) + ' 0 0');
       if (clock2) clock2.setAttribute('translation', (100 - progress) + ' 0 0');
     }
