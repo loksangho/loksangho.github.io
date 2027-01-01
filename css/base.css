@@ -299,6 +299,16 @@ body {
 }
 
 
+.corkboard-edge {
+  display: block; /* Removes the default tiny gap under <img> tags */
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.corkboard-bottom-edge {
+  margin-top: -1px; /* Pulls up 1px to close any subpixel hairline seam */
+}
 
 
 
