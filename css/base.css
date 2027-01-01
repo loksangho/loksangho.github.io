@@ -271,25 +271,24 @@ body {
 }
 
 .corkboard {
-  background: url("corkboard_main.png") repeat-y; 
-  background-size: contain;
+  background: url("corkboard_main.png") repeat-y center top;
+  background-size: 100% auto;
+  background-color: #c29b70; /* Fallback cork color so no 1px gap shows */
   margin: 0 auto;
 }
 
 .corkboard-top {
-  background: url("corkboard_top.png") no-repeat; 
-  background-size: 100%;
+  background: url("corkboard_top.png") no-repeat center bottom;
+  background-size: 100% auto;
   margin: 0 auto;
-  background-position: center bottom;
   max-height: 15vw;
 }
 
 .corkboard-bottom {
-  background: url("corkboard_bottom.png") no-repeat; 
-  background-size: 100%;
-  background-position: center top;
+  background: url("corkboard_bottom.png") no-repeat center top;
+  background-size: 100% auto;
   margin: 0 auto;
-  margin-top: -15px;
+  margin-top: -1px; /* Prevents a subpixel white seam */
   max-height: 15vw;
 }
 
@@ -304,7 +303,7 @@ body {
 
 .social-board-middle {
   background: url("socials_middle.png") repeat-y; 
-  background-size: contain;
+  background-size: 100% auto;
   margin: 0 auto;
 
 }
