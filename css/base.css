@@ -194,6 +194,46 @@ body {
 
 /* Preloader */
 
+#mobile-controls {
+  display: none; /* Hidden on desktop */
+  position: fixed;
+  bottom: 115px; /* Sits cleanly above #loader-ui */
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  gap: 12px;
+  z-index: 10002;
+  pointer-events: none;
+}
+
+#mobile-controls button {
+  pointer-events: auto;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none; /* Prevents text highlight on long-press */
+  touch-action: manipulation;
+}
+
+#mobile-controls button:active {
+  background-color: #485fc7;
+  transform: scale(0.96);
+}
+
+/* Show controls only on mobile screens */
+@media (max-width: 768px) {
+  #mobile-controls {
+    display: flex;
+  }
+}
+
+
 /* Add in base.css or right when the page loads */
 body.preloader-active,
 html.preloader-active {
