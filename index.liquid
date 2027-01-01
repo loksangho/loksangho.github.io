@@ -46,10 +46,15 @@ renderData:
 	  </button>
 	</div>
 <!-- Mobile-only controls -->
-<div id="mobile-controls">
-  <button id="mobile-accel-btn" type="button">Hold to Accelerate</button>
-  <button id="mobile-reset-btn" type="button">Reset View</button>
+<div id="mobile-controls" style="display: none; position: fixed; bottom: 130px; left: 0; width: 100%; justify-content: center; gap: 12px; z-index: 100001; pointer-events: none;">
+  <button id="mobile-accel-btn" type="button" style="pointer-events: auto; padding: 10px 18px; font-size: 0.95rem; font-weight: 600; color: #ffffff; background-color: rgba(0, 0, 0, 0.78); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;">
+    Hold to Accelerate
+  </button>
+  <button id="mobile-reset-btn" type="button" style="pointer-events: auto; padding: 10px 18px; font-size: 0.95rem; font-weight: 600; color: #ffffff; background-color: rgba(0, 0, 0, 0.78); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 999px; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation;">
+    Reset View
+  </button>
 </div>
+
 
 
   <p id="instruct_x3d">Hold left-click to accelerate. Right-click and drag to look around. Press R to reset view.</p>
@@ -61,6 +66,21 @@ if (window.matchMedia('(max-width: 768px)').matches) {
   const instruct = document.getElementById('instruct_x3d');
   if (instruct) instruct.textContent = 'Drag to look around. Use buttons to accelerate or reset.';
 }
+
+function toggleMobileControls() {
+  const mobileControls = document.getElementById('mobile-controls');
+  if (!mobileControls) return;
+
+  if (window.innerWidth <= 768) {
+    mobileControls.style.display = 'flex';
+  } else {
+    mobileControls.style.display = 'none';
+  }
+}
+
+toggleMobileControls();
+window.addEventListener('resize', toggleMobileControls);
+
 
 const MIN_LOAD_TIME = 3000; // Minimum 3 seconds in milliseconds
 const loadStartTime = Date.now();
