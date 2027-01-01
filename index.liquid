@@ -11,27 +11,20 @@ renderData:
 
 <div id="preloader">
   <x3d class="time_machine_loader">
-    <scene>
-		<timeSensor id="clockSensor" DEF="time" cycleInterval="1" loop="true" enabled="false"></timeSensor>
-      <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
-      <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
-      <Background skyColor="0.8 0.8 0.8"></Background>
-      <inline url="assets/time_machine.x3d"></inline>
-      <transform DEF="clock1">
-        <inline url="assets/Flying_Clocks.x3d"></inline>
-      </transform>
-      <transform DEF="clock2">
-        <inline url="assets/Flying_Clocks.x3d"></inline>
-      </transform>
-      <timeSensor DEF="time" cycleInterval="1" loop="true"></timeSensor>
-      <PositionInterpolator DEF="move1" key="0 1" keyValue="0 0 0   -100 0 0"></PositionInterpolator>
-      <Route fromNode="time" fromField="fraction_changed" toNode="move1" toField="set_fraction"></Route>
-      <Route fromNode="move1" fromField="value_changed" toNode="clock1" toField="translation"></Route>
-      <PositionInterpolator DEF="move2" key="0 1" keyValue="100 0 0   0 0 0"></PositionInterpolator>
-      <Route fromNode="time" fromField="fraction_changed" toNode="move2" toField="set_fraction"></Route>
-      <Route fromNode="move2" fromField="value_changed" toNode="clock2" toField="translation"></Route>
-    </scene>
-  </x3d>
+  <scene>
+    <navigationInfo type='"EXAMINE" "ANY"' explorationMode="rotate"></navigationInfo>
+    <viewpoint position="0 0.9 0" orientation="0 1 0 -1.5708" centerOfRotation="0 0.9 0" description="Inside View"></viewpoint>
+    <Background skyColor="0.8 0.8 0.8"></Background>
+    <inline url="assets/time_machine.x3d"></inline>
+    <transform id="clock1" translation="0 0 0">
+      <inline url="assets/Flying_Clocks.x3d"></inline>
+    </transform>
+    <transform id="clock2" translation="100 0 0">
+      <inline url="assets/Flying_Clocks.x3d"></inline>
+    </transform>
+  </scene>
+</x3d>
+
 
   <!-- Overlay UI -->
   <div id="loader-ui" style="position: fixed; bottom: 65px; left: 0; width: 100%; text-align: center; z-index: 99999; pointer-events: none;">
@@ -67,27 +60,62 @@ $('#arrived-btn').on('click', function() {
 });
 </script>
 <script>
-const sensor = document.getElementById('clockSensor');
-const sceneArea = document.getElementById('preloader');
+(function() {
+  const clock1 = document.getElementById('clock1');
+  const clock2 = document.getElementById('clock2');
+  const sceneArea = document.getElementById('preloader');
 
-function startAnimation(e) {
-  // Don't trigger if clicking the "Arrived at destination" button
-  if (e.target.id === 'arrived-btn') return;
-  if (sensor) sensor.setAttribute('enabled', 'true');
-}
+  // Tune these values to adjust the feel
+  const MAX_VELOCITY = 220;    // Maximum speed (units per second)
+  const ACCELERATION = 180;    // How fast it speeds up when held
+  const DECELERATION = 110;    // How fast it slows down when released
 
-function stopAnimation() {
-  if (sensor) sensor.setAttribute('enabled', 'false');
-}
+  let isHolding = false;
+  let velocity = 0;            // Current speed
+  let progress = 0;            // Loops from 0 to 100
+  let lastTime = performance.now();
 
-// Mouse support
-sceneArea.addEventListener('mousedown', startAnimation);
-window.addEventListener('mouseup', stopAnimation);
+  function startHold(e) {
+    if (e.target.id === 'arrived-btn') return;
+    isHolding = true;
+  }
 
-// Touch support (mobile/tablet)
-sceneArea.addEventListener('touchstart', startAnimation, { passive: true });
-window.addEventListener('touchend', stopAnimation);
-window.addEventListener('touchcancel', stopAnimation);
+  function endHold() {
+    isHolding = false;
+  }
+
+  // Mouse & touch controls
+  sceneArea.addEventListener('mousedown', startHold);
+  window.addEventListener('mouseup', endHold);
+  sceneArea.addEventListener('touchstart', startHold, { passive: true });
+  window.addEventListener('touchend', endHold);
+  window.addEventListener('touchcancel', endHold);
+
+  function animate(now) {
+    const dt = (now - lastTime) / 1000; // Seconds since last frame
+    lastTime = now;
+
+    // Accelerate when held, decelerate when released
+    if (isHolding) {
+      velocity = Math.min(MAX_VELOCITY, velocity + ACCELERATION * dt);
+    } else {
+      velocity = Math.max(0, velocity - DECELERATION * dt);
+    }
+
+    // Move the clocks if we have velocity
+    if (velocity > 0) {
+      progress = (progress + velocity * dt) % 100;
+
+      // Matches your original keyframes: clock1 (0 -> -100), clock2 (100 -> 0)
+      if (clock1) clock1.setAttribute('translation', (-progress) + ' 0 0');
+      if (clock2) clock2.setAttribute('translation', (100 - progress) + ' 0 0');
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
 </script>
 
 
