@@ -68,14 +68,22 @@ $('#arrived-btn').on('click', function() {
   });
 });
 
-// Block X3DOM keyboard shortcuts (a, d, r, u, etc.)
+// Block all X3DOM keyboard shortcuts EXCEPT 'R' (reset view)
 window.addEventListener('keydown', function(e) {
   const preloader = document.getElementById('preloader');
-  // Only block keys while the Time Machine preloader is visible
-  if (preloader && preloader.style.display !== 'none') {
-    e.stopImmediatePropagation();
+  if (!preloader || preloader.style.display === 'none') return;
+
+  if (e.key && e.key.toLowerCase() === 'r') {
+    const x3dEl = document.getElementById('time_machine_x3d') || document.querySelector('x3d');
+    if (x3dEl && x3dEl.runtime && typeof x3dEl.runtime.resetView === 'function') {
+      x3dEl.runtime.resetView();
+    }
+    return;
   }
-}, true); // "true" catches the event in the capture phase before X3DOM sees it
+
+  e.stopImmediatePropagation();
+}, true);
+ // "true" catches the event in the capture phase before X3DOM sees it
 </script>
 <script>
 (function() {
@@ -198,69 +206,6 @@ window.addEventListener('keydown', function(e) {
   requestAnimationFrame(animate);
 })();
 
-(function() {
-  const x3dEl = document.getElementById('time_machine_x3d') || document.querySelector('x3d');
-  let isRightDragging = false;
-
-  // 1. Disable the browser's right-click menu on the 3D scene
-  document.addEventListener('contextmenu', function(e) {
-    if (x3dEl && x3dEl.contains(e.target)) {
-      e.preventDefault();
-    }
-  });
-
-  // 2. Intercept mouse events in the capture phase before X3DOM receives them
-  function remapToRightDrag(e) {
-    if (!x3dEl || !x3dEl.contains(e.target)) return;
-    if (e.isRemapped) return; // Prevent infinite loop on our synthetic event
-
-    // If the user presses LEFT click, don't let X3DOM rotate (let it only accelerate)
-    if (e.type === 'mousedown' && e.button === 0) {
-      e.stopImmediatePropagation();
-      return;
-    }
-
-    // If the user presses RIGHT click, fake a LEFT click event for X3DOM so it rotates
-    if (e.type === 'mousedown' && e.button === 2) {
-      e.stopImmediatePropagation();
-      isRightDragging = true;
-      dispatchFakeMouse(e, 'mousedown', 0, 1);
-      return;
-    }
-
-    if (e.type === 'mousemove' && isRightDragging) {
-      e.stopImmediatePropagation();
-      dispatchFakeMouse(e, 'mousemove', 0, 1);
-      return;
-    }
-
-    if (e.type === 'mouseup' && e.button === 2 && isRightDragging) {
-      e.stopImmediatePropagation();
-      isRightDragging = false;
-      dispatchFakeMouse(e, 'mouseup', 0, 0);
-      return;
-    }
-  }
-
-  function dispatchFakeMouse(originalEvent, type, button, buttons) {
-    const fakeEvent = new MouseEvent(type, {
-      bubbles: true,
-      cancelable: true,
-      clientX: originalEvent.clientX,
-      clientY: originalEvent.clientY,
-      screenX: originalEvent.screenX,
-      screenY: originalEvent.screenY,
-      button: button,
-      buttons: buttons
-    });
-    fakeEvent.isRemapped = true;
-    originalEvent.target.dispatchEvent(fakeEvent);
-  }
-
-  window.addEventListener('mousedown', remapToRightDrag, true);
-  window.addEventListener('mousemove', remapToRightDrag, true);
-  window.addEventListener('mouseup', remapToRightDrag, true);
-})();
 </script>
 
 
